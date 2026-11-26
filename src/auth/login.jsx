@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useNavigate } from "react-router"
+import { useNavigate, useLocation, Link } from "react-router"
 import { useAuth } from "./AuthContext"
 
 export const Login = () => {
@@ -7,6 +7,7 @@ export const Login = () => {
     const [password, setPassword] = useState("")
     const [error, setError] = useState(null)
     const [cargando, setCargando] = useState(false)
+    const location = useLocation()
 
     const { login } = useAuth()
     const navigate = useNavigate()
@@ -18,7 +19,13 @@ export const Login = () => {
 
         try {
             await login(email, password)
-            navigate("/admin")
+            const esAdministrador = email.trim().toLowerCase() === "admin@admin.com"
+
+            if (esAdministrador) {
+                navigate("/admin", { replace: true })
+            } else {
+                navigate(location.state?.from || "/", { replace: true })
+            }
         } catch (err) {
             console.error(err)
             setError("Email o contraseña incorrectos.")
@@ -62,6 +69,15 @@ export const Login = () => {
                     {cargando ? "Ingresando..." : "Ingresar"}
                 </button>
             </form>
+            <p className="text-sm text-center text-slate-600 mt-6">
+                ¿No tenés una cuenta?{" "}
+                <Link
+                    to="/registro"
+                    className="font-semibold underline hover:text-slate-900"
+                >
+                    Registrate
+                </Link>
+            </p>
         </div>
     )
 }

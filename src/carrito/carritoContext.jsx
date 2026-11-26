@@ -1,3 +1,4 @@
+
 import { createContext, useContext, useEffect, useState } from "react"
 
 const CarritoContext = createContext()
@@ -20,10 +21,11 @@ export const CarritoProvider = ({ children }) => {
         try {
             localStorage.setItem("carrito", JSON.stringify(items))
         } catch {
-            // si localStorage no está disponible, el carrito sigue funcionando en memoria
+            // Si localStorage no está disponible, el carrito sigue funcionando en memoria
         }
     }, [items])
 
+    // Agregar productos al carrito
     const agregarAlCarrito = (producto, cantidad = 1) => {
         setItems((prev) => {
             const existente = prev.find((item) => item.id === producto.id)
@@ -32,7 +34,10 @@ export const CarritoProvider = ({ children }) => {
             if (existente) {
                 return prev.map((item) =>
                     item.id === producto.id
-                        ? { ...item, cantidad: Math.min(item.cantidad + cantidad, stock) }
+                        ? {
+                            ...item,
+                            cantidad: Math.min(item.cantidad + cantidad, stock)
+                        }
                         : item
                 )
             }
@@ -51,14 +56,54 @@ export const CarritoProvider = ({ children }) => {
         })
     }
 
+    // Eliminar un producto completamente
     const eliminarDelCarrito = (id) => {
         setItems((prev) => prev.filter((item) => item.id !== id))
     }
 
+    // Incrementar cantidad respetando el stock
+    const incrementarCantidad = (id) => {
+        setItems((prev) =>
+            prev.map((item) =>
+                item.id === id
+                    ? {
+                        ...item,
+                        cantidad: Math.min(
+                            item.cantidad + 1,
+                            item.stock ?? Infinity
+                        )
+                    }
+                    : item
+            )
+        )
+    }
+
+    // Decrementar cantidad
+    const decrementarCantidad = (id) => {
+        setItems((prev) =>
+            prev
+                .map((item) =>
+                    item.id === id
+                        ? { ...item, cantidad: item.cantidad - 1 }
+                        : item
+                )
+                .filter((item) => item.cantidad > 0)
+        )
+    }
+
+    // Vaciar todo el carrito
     const vaciarCarrito = () => setItems([])
 
-    const cantidadTotal = items.reduce((acc, item) => acc + item.cantidad, 0)
-    const precioTotal = items.reduce((acc, item) => acc + item.precio * item.cantidad, 0)
+    // Calcular cantidades y precio total
+    const cantidadTotal = items.reduce(
+        (acc, item) => acc + item.cantidad,
+        0
+    )
+
+    const precioTotal = items.reduce(
+        (acc, item) => acc + item.precio * item.cantidad,
+        0
+    )
 
     return (
         <CarritoContext.Provider
@@ -66,6 +111,8 @@ export const CarritoProvider = ({ children }) => {
                 items,
                 agregarAlCarrito,
                 eliminarDelCarrito,
+                incrementarCantidad,
+                decrementarCantidad,
                 vaciarCarrito,
                 cantidadTotal,
                 precioTotal

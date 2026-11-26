@@ -3,6 +3,7 @@ import {
     onAuthStateChanged,
     signInWithEmailAndPassword,
     createUserWithEmailAndPassword,
+    updateProfile,
     signOut
 } from "firebase/auth"
 import { auth } from "../firebase/config"
@@ -28,8 +29,18 @@ export const AuthProvider = ({ children }) => {
         return signInWithEmailAndPassword(auth, email, password)
     }
 
-    const registrar = (email, password) => {
-        return createUserWithEmailAndPassword(auth, email, password)
+    const registrar = async (nombre, email, password) => {
+        const credenciales = await createUserWithEmailAndPassword(
+            auth,
+            email,
+            password
+        )
+
+        await updateProfile(credenciales.user, {
+            displayName: nombre
+        })
+
+        return credenciales
     }
 
     const logout = () => {
