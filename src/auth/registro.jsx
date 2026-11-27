@@ -1,3 +1,4 @@
+
 import { useState } from "react"
 import { Link, useNavigate, useLocation } from "react-router"
 import { useAuth } from "./authContext"
@@ -9,8 +10,8 @@ export const Registro = () => {
     const [confirmarPassword, setConfirmarPassword] = useState("")
     const [error, setError] = useState(null)
     const [cargando, setCargando] = useState(false)
-    const location = useLocation()
 
+    const location = useLocation()
     const { registrar, logout } = useAuth()
     const navigate = useNavigate()
 
@@ -31,15 +32,13 @@ export const Registro = () => {
         setCargando(true)
 
         try {
+            // Crear la cuenta una sola vez
             await registrar(nombre.trim(), email.trim(), password)
 
-            // Firebase inicia sesión automáticamente al registrar.
-            // Cerramos esa sesión para que el cliente no entre al panel admin.
+            // Cerrar la sesión automática del registro
             await logout()
 
-            await registrar(nombre.trim(), email.trim(), password)
-            await logout()
-
+            // Redirigir al login
             navigate("/login", {
                 replace: true,
                 state: {
@@ -47,6 +46,7 @@ export const Registro = () => {
                     mensaje: "¡Cuenta creada! Ya podés iniciar sesión."
                 }
             })
+
         } catch (err) {
             console.error("Error al registrar usuario:", err)
 
@@ -55,10 +55,11 @@ export const Registro = () => {
             } else if (err.code === "auth/invalid-email") {
                 setError("El email ingresado no es válido.")
             } else if (err.code === "auth/weak-password") {
-                setError("La contraseña es demasiado débil.")
+                setError("La contraseña debe tener al menos 6 caracteres.")
             } else {
                 setError("No se pudo crear la cuenta. Intentá nuevamente.")
             }
+
         } finally {
             setCargando(false)
         }
