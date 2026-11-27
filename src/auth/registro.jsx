@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Link, useNavigate, useLocation } from "react-router"
-import { useAuth } from "./AuthContext"
+import { useAuth } from "./authContext"
 
 export const Registro = () => {
     const [nombre, setNombre] = useState("")

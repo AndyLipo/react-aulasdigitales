@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react"
-import { ProductoForm } from "./ProductoForm"
+import { ProductoForm } from "./productoForm"
 import {
     getProductos,
     crearProducto,
