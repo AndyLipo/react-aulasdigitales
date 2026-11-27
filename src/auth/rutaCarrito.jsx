@@ -1,6 +1,6 @@
 
 import { Link, useNavigate } from "react-router"
-import { useAuth } from "./AuthContext"
+import { useAuth } from "./authContext"
 
 export const RutaCarrito = ({ children }) => {
     const { usuario, cargando } = useAuth()

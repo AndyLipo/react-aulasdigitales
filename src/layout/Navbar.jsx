@@ -5,7 +5,7 @@ import { NavInicio } from "../header/NavInicio"
 import { NavSobreNosotros } from "../header/NavSobreNosotros"
 import { NavProductos } from "../header/NavProductos"
 import { NavCarrito } from "../header/NavCarrito"
-import { useAuth } from "../auth/AuthContext"
+import { useAuth } from "../auth/authContext"
 import Logo from "../assets/react.svg"
 
 export const Navbar = () => {

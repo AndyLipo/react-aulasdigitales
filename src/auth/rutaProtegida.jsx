@@ -1,6 +1,6 @@
 
 import { Navigate } from "react-router"
-import { useAuth } from "./AuthContext"
+import { useAuth } from "./authContext"
 
 export const RutaProtegida = ({ children }) => {
     const { usuario, cargando } = useAuth()
