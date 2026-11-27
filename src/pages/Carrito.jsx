@@ -71,7 +71,7 @@ export const Carrito = () => {
                             <div className="flex items-center gap-2">
                                 <button
                                     onClick={() => decrementarCantidad(item.id)}
-                                    className="w-8 h-8 rounded border hover:bg-slate-100 font-bold"
+                                    className="w-8 h-8 rounded border hover:bg-slate-100 font-bold cursor-pointer"
                                     aria-label={`Disminuir cantidad de ${item.nombre}`}
                                 >
                                     −
@@ -84,7 +84,7 @@ export const Carrito = () => {
                                 <button
                                     onClick={() => incrementarCantidad(item.id)}
                                     disabled={item.cantidad >= (item.stock ?? Infinity)}
-                                    className="w-8 h-8 rounded border hover:bg-slate-100 font-bold disabled:opacity-40 disabled:cursor-not-allowed"
+                                    className="w-8 h-8 rounded border hover:bg-slate-100 font-bold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                                     aria-label={`Aumentar cantidad de ${item.nombre}`}
                                 >
                                     +

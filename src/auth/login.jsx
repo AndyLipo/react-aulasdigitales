@@ -33,6 +33,21 @@ export const Login = () => {
             setCargando(false)
         }
     }
+    const [mostrarModal, setMostrarModal] = useState(
+        Boolean(location.state?.mensaje)
+    )
+
+    const cerrarModal = () => {
+        setMostrarModal(false)
+
+        // Limpiar el mensaje para que no vuelva a aparecer al recargar
+        navigate(location.pathname, {
+            replace: true,
+            state: {
+                from: location.state?.from || "/carrito"
+            }
+        })
+    }
 
     return (
         <div className="max-w-sm mx-auto px-6 py-16">
@@ -78,6 +93,49 @@ export const Login = () => {
                     Registrate
                 </Link>
             </p>
+
+            {mostrarModal && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm px-4">
+                    <div className="w-full max-w-sm rounded-2xl bg-white p-7 text-center shadow-2xl">
+
+                        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                className="h-9 w-9 text-green-600"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                strokeWidth={2}
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M5 13l4 4L19 7"
+                                />
+                            </svg>
+                        </div>
+
+                        <h2 className="mb-2 text-xl font-bold text-slate-800">
+                            ¡Cuenta creada con éxito!
+                        </h2>
+
+                        <p className="mb-6 text-sm leading-relaxed text-slate-600">
+                            Tu cuenta fue registrada correctamente.
+                            Ahora podés iniciar sesión con tu correo electrónico
+                            y contraseña.
+                        </p>
+
+                        <button
+                            type="button"
+                            onClick={cerrarModal}
+                            className="w-full rounded-lg bg-slate-800 px-4 py-3 font-semibold text-white transition hover:bg-slate-700"
+                        >
+                            Ir a iniciar sesión
+                        </button>
+                    </div>
+                </div>
+            )}
+
         </div>
     )
 }
